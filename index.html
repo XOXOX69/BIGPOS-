@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>BIGSTOP POS</title>
+    <style>
+      /* Prevent zoom from affecting layout */
+      body {
+        zoom: 0.9;
+        -moz-transform: scale(0.9);
+        -moz-transform-origin: 0 0;
+        transform: scale(0.9);
+        transform-origin: 0 0;
+      }
+      @media screen and (min-width: 1920px) {
+        body {
+          zoom: 1;
+          -moz-transform: scale(1);
+          transform: scale(1);
+        }
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#fef2f2',
+                100: '#fee2e2',
+                500: '#ef4444', 
+                600: '#dc2626', 
+                900: '#7f1d1d', 
+              }
+            },
+            keyframes: {
+              shake: {
+                '0%, 100%': { transform: 'translateX(0)' },
+                '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-4px)' },
+                '20%, 40%, 60%, 80%': { transform: 'translateX(4px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideDown: {
+                '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideLeft: {
+                '0%': { opacity: '0', transform: 'translateX(20px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              slideRight: {
+                '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              scaleIn: {
+                '0%': { opacity: '0', transform: 'scale(0.95)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              scaleUp: {
+                '0%': { opacity: '0', transform: 'scale(0.8)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              pop: {
+                '0%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.05)' },
+                '100%': { transform: 'scale(1)' },
+              },
+              bounce: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              slideInRight: {
+                  '0%': { transform: 'translateX(100%)', opacity: '0' },
+                  '100%': { transform: 'translateX(0)', opacity: '1' }
+              },
+              slideInLeft: {
+                  '0%': { transform: 'translateX(-100%)', opacity: '0' },
+                  '100%': { transform: 'translateX(0)', opacity: '1' }
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-1000px 0' },
+                '100%': { backgroundPosition: '1000px 0' },
+              },
+              glow: {
+                '0%, 100%': { boxShadow: '0 0 5px rgba(239, 68, 68, 0.5)' },
+                '50%': { boxShadow: '0 0 20px rgba(239, 68, 68, 0.8)' },
+              },
+              spin: {
+                '0%': { transform: 'rotate(0deg)' },
+                '100%': { transform: 'rotate(360deg)' },
+              },
+              wiggle: {
+                '0%, 100%': { transform: 'rotate(-3deg)' },
+                '50%': { transform: 'rotate(3deg)' },
+              },
+              honeycomb: {
+                '0%, 20%, 80%, 100%': {
+                  opacity: '0',
+                  '-webkit-transform': 'scale(0)',
+                  transform: 'scale(0)'
+                },
+                '30%, 70%': {
+                  opacity: '1',
+                  '-webkit-transform': 'scale(1)',
+                  transform: 'scale(1)'
+                }
+              }
+            },
+            animation: {
+              shake: 'shake 0.3s cubic-bezier(.36,.07,.19,.97) both',
+              'fade-in': 'fadeIn 0.3s ease-out forwards',
+              'slide-up': 'slideUp 0.3s ease-out forwards',
+              'slide-down': 'slideDown 0.3s ease-out forwards',
+              'slide-left': 'slideLeft 0.25s ease-out forwards',
+              'slide-right': 'slideRight 0.25s ease-out forwards',
+              'scale-in': 'scaleIn 0.2s ease-out forwards',
+              'scale-up': 'scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+              'pop': 'pop 0.2s ease-in-out',
+              'bounce': 'bounce 1s ease-in-out infinite',
+              'slide-in-right': 'slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'slide-in-left': 'slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in-up': 'fadeInUp 0.3s ease-out forwards',
+              'shimmer': 'shimmer 2s linear infinite',
+              'glow': 'glow 2s ease-in-out infinite',
+              'spin': 'spin 1s linear infinite',
+              'wiggle': 'wiggle 0.5s ease-in-out infinite',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Smooth scrolling */
+      * {
+        scroll-behavior: smooth;
+      }
+
+      /* Custom scrollbar for cleaner UI */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #cbd5e1 0%, #94a3b8 100%);
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+      }
+
+      /* Global transitions for smoother UI */
+      button, a, input, select, textarea {
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Honeycomb Loading Animation */
+      .honeycomb {
+        height: 48px; /* Scaled up for visibility */
+        position: relative;
+        width: 48px;
+      }
+
+      .honeycomb div {
+        -webkit-animation: honeycomb 2.1s infinite backwards;
+        animation: honeycomb 2.1s infinite backwards;
+        background: #ef4444; 
+        height: 24px;
+        margin-top: 12px;
+        position: absolute;
+        width: 48px;
+      }
+
+      .honeycomb div:after, .honeycomb div:before {
+        content: '';
+        border-left: 24px solid transparent;
+        border-right: 24px solid transparent;
+        position: absolute;
+        left: 0;
+        right: 0;
+      }
+
+      .honeycomb div:after {
+        top: -12px;
+        border-bottom: 12px solid #ef4444;
+      }
+
+      .honeycomb div:before {
+        bottom: -12px;
+        border-top: 12px solid #ef4444;
+      }
+
+      .honeycomb div:nth-child(1) {
+        -webkit-animation-delay: 0s;
+        animation-delay: 0s;
+        left: -56px;
+        top: 0;
+      }
+
+      .honeycomb div:nth-child(2) {
+        -webkit-animation-delay: 0.1s;
+        animation-delay: 0.1s;
+        left: -28px;
+        top: 44px;
+      }
+
+      .honeycomb div:nth-child(3) {
+        -webkit-animation-delay: 0.2s;
+        animation-delay: 0.2s;
+        left: 28px;
+        top: 44px;
+      }
+
+      .honeycomb div:nth-child(4) {
+        -webkit-animation-delay: 0.3s;
+        animation-delay: 0.3s;
+        left: 56px;
+        top: 0;
+      }
+
+      .honeycomb div:nth-child(5) {
+        -webkit-animation-delay: 0.4s;
+        animation-delay: 0.4s;
+        left: 28px;
+        top: -44px;
+      }
+
+      .honeycomb div:nth-child(6) {
+        -webkit-animation-delay: 0.5s;
+        animation-delay: 0.5s;
+        left: -28px;
+        top: -44px;
+      }
+
+      .honeycomb div:nth-child(7) {
+        -webkit-animation-delay: 0.6s;
+        animation-delay: 0.6s;
+        left: 0;
+        top: 0;
+      }
+
+      /* Add Item Custom Button from Uiverse.io */
+      .add-item-button {
+        position: relative;
+        width: 150px;
+        height: 40px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        border: 1px solid #34974d;
+        background-color: #3aa856;
+        border-radius: 0.5rem; /* rounded-lg equivalent */
+        overflow: hidden;
+      }
+
+      .add-item-button, .add-item-button__icon, .add-item-button__text {
+        transition: all 0.3s;
+      }
+
+      .add-item-button .add-item-button__text {
+        transform: translateX(30px);
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .add-item-button .add-item-button__icon {
+        position: absolute;
+        transform: translateX(109px);
+        height: 100%;
+        width: 39px;
+        background-color: #34974d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .add-item-button .svg {
+        width: 30px;
+        stroke: #fff;
+      }
+
+      .add-item-button:hover {
+        background: #34974d;
+      }
+
+      .add-item-button:hover .add-item-button__text {
+        color: transparent;
+      }
+
+      .add-item-button:hover .add-item-button__icon {
+        width: 148px;
+        transform: translateX(0);
+      }
+
+      .add-item-button:active .add-item-button__icon {
+        background-color: #2e8644;
+      }
+
+      .add-item-button:active {
+        border: 1px solid #2e8644;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js",
+    "firebase/": "https://esm.sh/firebase@^12.8.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-white text-gray-900 overflow-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

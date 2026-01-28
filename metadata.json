@@ -1,0 +1,8 @@
+{
+  "name": "BIGSTOP POS",
+  "description": "A comprehensive mobile-first Point of Sale system featuring inventory management, staff tracking with selfie time-clock, analytics, and online store integration.",
+  "requestFramePermissions": [
+    "camera",
+    "serial"
+  ]
+}
